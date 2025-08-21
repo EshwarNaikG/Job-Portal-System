@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    {% load static %}
+    <title>Job Portal</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="row"> 
+            <div class="col-sm-4">
+                <img src="{% static 'images/job1.png' %}" width="180px" heigt="150px">
+            </div>    
+            
+            <div class="col-sm-4 mt-5">
+                <span style="font-weight:bold; font-size: 30px;">
+                    <span style="color:red">Online Job</span>
+                    <span style="color:green">Portal System</span>
+                </span>
+            </div> 
+                
+            <div class="col-sm-4">
+               <span style="font-weight:bold">
+                    
+{% if error == "no" %}
+<script>
+    alert("SignUp Successful");
+    window.location = ('{% url 'user_login' %}')
+</script>
+{% endif %}
+
+{% if error == "yes" %}
+<script>
+    alert("Something went wrong, Try Again... "); 
+</script>
+               </span>
+            </div> 
+        </div>
+    </div>
+
+
+{% if error == "no" %}
+<script>
+    alert("SignUp Successful");
+    window.location.href = "{% url 'user_login' %}";
+</script>
+{% endif %}
+
+{% if error == "yes" %}
+<script>
+    alert("Something went wrong, Try Again...");
+</script>
+{% endif %}
+
+
+
+</body>
+</html>

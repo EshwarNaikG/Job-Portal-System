@@ -1,0 +1,167 @@
+{% load static %}
+
+{% block body %}
+
+{% include 'navigation.html' %}
+  
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: white;
+    }
+
+    .container1 {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 0px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .row1 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .column1 {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .contact-info1 {
+      background: #f1f1f1;
+      padding: 20px;
+      border-radius: 5px;
+    }
+
+    .contact-info1 h2 {
+      margin-top: 0;
+    }
+
+    .contact-form1 {
+      padding: 20px;
+      background: #fafafa;
+      border-radius: 5px;
+    }
+
+    .contact-form1 input,
+    .contact-form1 textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    .contact-form1 button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .contact-form1 button:hover {
+      background-color: #0056b3;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .row {
+        flex-direction: column;
+      }
+    }
+  </style>
+
+  <marquee style="font-family:monotype corsiva; font-size:25px; color:darkcyan; background-color:black; font-weight:bold; margin-top:1%">
+    Contact Us
+</marquee>
+<hr>
+    
+  <div class="container1 shadow">
+    <h1 style="font-weight:800">Contact Us</h1>
+
+    <div class="row1">
+      <!-- Contact Info -->
+      <div class="column1 contact-info1">
+        <h2>Our Office</h2>
+        <p><strong>Address:</strong> Bangalore - 560067</p>
+        <p><strong>Phone:</strong>+91 7483529142</p>
+        <p><strong>Email:</strong> eshwarnaik79@gmail.com</p>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="column1 contact-form1">
+        <h2>Send a Message</h2>
+        <div class="error" id="errorMsg"></div>
+        <form id="contactForm1">
+          <input type="text" id="name" placeholder="Your Name" required />
+          <input type="email" id="email" placeholder="Your Email" required />
+          <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Form validation
+    document.getElementById('contactForm1').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const errorMsg = document.getElementById('errorMsg');
+
+      let errors = [];
+
+      if (name === '') {
+        errors.push('Name is required.');
+      }
+
+      if (email === '') {
+        errors.push('Email is required.');
+      } else if (!/^\S+@\S+\.\S+$/.test(email)) {
+        errors.push('Please enter a valid email address.');
+      }
+
+      if (message === '') {
+        errors.push('Message is required.');
+      }
+
+      if (errors.length > 0) {
+        errorMsg.innerHTML = errors.join('<br>');
+      } else {
+        errorMsg.innerHTML = '';
+        alert('Your message has been sent!');
+        // Here you could send the form data via fetch/AJAX if needed
+        document.getElementById('contactForm1').reset();
+      }
+    });
+  </script>
+
+  {% endblock %}
