@@ -1,0 +1,12 @@
+# Core dependencies
+Django>=5.1.1,<6.0.0  # The main web framework
+Pillow>=10.0.0        # For image processing (used for profile pictures, company logos)
+
+# Optional but recommended
+django-crispy-forms>=2.0  # For better form rendering
+django-cleanup>=8.0.0     # Automatically deletes files when models are deleted
+whitenoise>=6.5.0         # For serving static files in production
+gunicorn>=21.2.0          # For deploying to production servers
+
+# Development tools
+django-debug-toolbar>=4.2.0  # For debugging (development only)
